@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hooke's Law & Material Deformation - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #6366f1;
+            background: #e0e7ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-indigo-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-indigo-400">
+                Hooke's Law & Material Deformation
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Tensile & Compressive</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Elastic Potential Energy</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Hysteresis Loops</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Brittle vs. Ductile</span>
+            </div>
+            <div class="bg-indigo-950/55 p-6 rounded-xl border border-indigo-800/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">IB/AQA/OCR/EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Distinguish between tensile and compressive forces and describe structural deformation.</li>
+                    <li>State Hooke's Law and solve problems using $F = k \Delta L$.</li>
+                    <li>Derive and calculate elastic strain energy ($E_e$) from the area under a force-extension graph.</li>
+                    <li>Differentiate between elastic and plastic deformation, and interpret Hysteresis Loops.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-indigo max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "In explaining real-life physical systems, scientists construct models built upon experimental relationships. In 1678, Robert Hooke formulated his law of elasticity, stating that the extension of a spring is directly proportional to the load applied to it. This simple linear model underpins structural engineering, material science, and seismology, defining safety limits before materials undergo permanent structural failure."
+            </p>
+        </section>
+
+        <!-- Section 1: Tensile Forces & Hooke's Law -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">1. Deformation & Hooke's Law</h2>
+            <p>
+                When forces are applied to an object, they can change its size and shape. This physical change is called **deformation**:
+            </p>
+            <ul class="list-disc ml-6 space-y-2 text-sm text-slate-700">
+                <li><strong>Tensile Forces:</strong> Forces that act to stretch and extend an object.</li>
+                <li><strong>Compressive Forces:</strong> Forces that act to squeeze, compress, and shorten an object.</li>
+            </ul>
+
+            <p>
+                A spring or material behaves according to <strong>Hooke's Law</strong> when its extension is directly proportional to the applied tensile force:
+            </p>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$F \propto \Delta L \implies F = k \Delta L$$
+            </div>
+            <p class="text-xs text-slate-500 text-center">
+                Where $F$ is the applied force ($\text{N}$), $\Delta L$ is the extension or change in length ($\text{m}$), and $k$ is the **spring constant** or stiffness ($\text{N m}^{-1}$).
+            </p>
+            <p class="text-sm">
+                The spring constant $k$ defines the force required to extend the spring by exactly $1\text{ m}$. A steeper line on a force-extension ($F$-$\Delta L$) graph represents a stiffer material with a higher value of $k$.
+            </p>
+        </section>
+
+        <!-- Section 2: Combinations of Springs (Series & Parallel) -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">2. Combinations of Springs</h2>
+            <p>
+                When multiple springs are combined to support a load, they can be configured in either <strong>series</strong> (end-to-end) or <strong>parallel</strong> (side-by-side). The effective spring constant ($k_{\text{eff}}$) of the combined system depends on the configuration.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Series Block -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Series Combination (End-to-End)</span>
+                        <p class="text-sm text-slate-600 mt-2">
+                            When springs are connected end-to-end:
+                        </p>
+                        <ul class="list-disc ml-5 text-xs text-slate-600 space-y-1 mt-1">
+                            <li>The tension (force) in each spring is equal to the applied load ($F_1 = F_2 = F$).</li>
+                            <li>The total extension is the sum of individual extensions ($\Delta L_{\text{total}} = \Delta L_1 + \Delta L_2$).</li>
+                        </ul>
+                    </div>
+                    <div class="derivation-block text-xs font-mono py-2">
+                        $$\Delta L_{\text{total}} = \Delta L_1 + \Delta L_2 \implies \frac{F}{k_{\text{series}}} = \frac{F}{k_1} + \frac{F}{k_2}$$
+                        $$\frac{1}{k_{\text{series}}} = \frac{1}{k_1} + \frac{1}{k_2} + \dots$$
+                    </div>
+                    <!-- Series vector diagram -->
+                    <div class="h-20 bg-slate-950 rounded flex items-center justify-center">
+                        <svg width="220" height="60" viewBox="0 0 220 60" class="overflow-visible">
+                            <!-- Ceiling wall anchor -->
+                            <rect x="0" y="20" width="8" height="20" fill="#475569" />
+                            <line x1="8" y1="20" x2="8" y2="40" stroke="#cbd5e1" stroke-width="2" />
+                            <!-- Connector wire 1 -->
+                            <line x1="8" y1="30" x2="25" y2="30" stroke="#cbd5e1" stroke-width="1.5" />
+                            <!-- Spring 1 -->
+                            <path d="M 25 30 L 30 20 L 35 40 L 40 20 L 45 40 L 50 20 L 55 40 L 60 20 L 65 40 L 70 30" fill="none" stroke="#6366f1" stroke-width="2" />
+                            <!-- Connective joint node -->
+                            <circle cx="70" cy="30" r="3.5" fill="#f43f5e" />
+                            <!-- Spring 2 -->
+                            <path d="M 70 30 L 75 20 L 80 40 L 85 20 L 90 40 L 95 20 L 100 40 L 105 20 L 110 40 L 115 30" fill="none" stroke="#6366f1" stroke-width="2" />
+                            <!-- Connector wire 2 -->
+                            <line x1="115" y1="30" x2="135" y2="30" stroke="#cbd5e1" stroke-width="1.5" />
+                            <!-- Load block -->
+                            <rect x="135" y="18" width="24" height="24" fill="#fbbf24" rx="2" />
+                            <text x="147" y="33" font-size="9" fill="#0f172a" text-anchor="middle" font-weight="bold">m</text>
+                            
+                            <!-- Labels -->
+                            <text x="47" y="14" font-size="9" fill="#94a3b8" text-anchor="middle">k₁</text>
+                            <text x="92" y="14" font-size="9" fill="#94a3b8" text-anchor="middle">k₂</text>
+                            
+                            <!-- Arrow representing Tension -->
+                            <path d="M 165 30 L 195 30" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrow-red-task)" />
+                            <text x="180" y="24" font-size="8" fill="#f43f5e" text-anchor="middle">Force (F)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Parallel Block -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Parallel Combination (Side-by-Side)</span>
+                        <p class="text-sm text-slate-600 mt-2">
+                            When springs are connected side-by-side:
+                        </p>
+                        <ul class="list-disc ml-5 text-xs text-slate-600 space-y-1 mt-1">
+                            <li>The extension of each spring is identical ($\Delta L_{\text{total}} = \Delta L_1 = \Delta L_2$).</li>
+                            <li>The total applied force is shared between the springs ($F_{\text{total}} = F_1 + F_2$).</li>
+                        </ul>
+                    </div>
+                    <div class="derivation-block text-xs font-mono py-2">
+                        $$F_{\text{total}} = F_1 + F_2 \implies k_{\text{parallel}} \Delta L = k_1 \Delta L + k_2 \Delta L$$
+                        $$k_{\text{parallel}} = k_1 + k_2 + \dots$$
+                    </div>
+                    <!-- Parallel vector diagram -->
+                    <div class="h-20 bg-slate-950 rounded flex items-center justify-center">
+                        <svg width="220" height="60" viewBox="0 0 220 60" class="overflow-visible">
+                            <!-- Ceiling wall anchor -->
+                            <rect x="0" y="10" width="8" height="40" fill="#475569" />
+                            <line x1="8" y1="10" x2="8" y2="50" stroke="#cbd5e1" stroke-width="2" />
+                            
+                            <!-- Y-wire splitters -->
+                            <line x1="8" y1="15" x2="30" y2="15" stroke="#cbd5e1" stroke-width="1.5" />
+                            <line x1="8" y1="45" x2="30" y2="45" stroke="#cbd5e1" stroke-width="1.5" />
+
+                            <!-- Spring 1 (Top) -->
+                            <path d="M 30 15 L 35 5 L 40 25 L 45 5 L 50 25 L 55 5 L 60 25 L 65 5 L 70 25 L 75 15" fill="none" stroke="#6366f1" stroke-width="2" />
+                            <!-- Spring 2 (Bottom) -->
+                            <path d="M 30 45 L 35 35 L 40 55 L 45 35 L 50 55 L 55 35 L 60 55 L 65 35 L 70 55 L 75 45" fill="none" stroke="#6366f1" stroke-width="2" />
+
+                            <!-- Connecting bridge wire -->
+                            <line x1="75" y1="15" x2="95" y2="30" stroke="#cbd5e1" stroke-width="1.5" />
+                            <line x1="75" y1="45" x2="95" y2="30" stroke="#cbd5e1" stroke-width="1.5" />
+                            <line x1="95" y1="30" x2="115" y2="30" stroke="#cbd5e1" stroke-width="1.5" />
+
+                            <!-- Load block -->
+                            <rect x="115" y="18" width="24" height="24" fill="#fbbf24" rx="2" />
+                            <text x="127" y="33" font-size="9" fill="#0f172a" text-anchor="middle" font-weight="bold">m</text>
+                            
+                            <!-- Labels -->
+                            <text x="52" y="-2" font-size="8" fill="#94a3b8" text-anchor="middle">k₁</text>
+                            <text x="52" y="34" font-size="8" fill="#94a3b8" text-anchor="middle">k₂</text>
+
+                            <!-- Tension Arrow -->
+                            <path d="M 145 30 L 175 30" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrow-red-task)" />
+                            <text x="160" y="24" font-size="8" fill="#f43f5e" text-anchor="middle">Force (F)</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Elastic Potential Energy -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">3. Elastic Strain Energy ($E_e$)</h2>
+            <p>
+                To stretch or compress a spring, work must be done by the applied force against the spring's internal restoring force. This work is stored within the material as **Elastic Potential Energy** (or Elastic Strain Energy).
+            </p>
+            <p>
+                Since the stretching force is variable, the total work done is equal to the area under the Force-Extension graph:
+            </p>
+            
+            <div class="derivation-block space-y-2">
+                <div>For an object obeying Hooke's Law, the graph of Force against Extension is a straight line passing through the origin.</div>
+                <div>The work done $W$ is the area of the triangle beneath this line:</div>
+                <div class="text-center font-bold text-lg text-indigo-900 my-2">
+                    $$W = \text{Area of Triangle} = \frac{1}{2} \cdot \text{base} \cdot \text{height} = \frac{1}{2} F \Delta L$$
+                </div>
+                <div>Since $F = k \Delta L$, substituting this force component yields:</div>
+                <div class="text-center font-bold text-indigo-900 text-xl">
+                    $$E_e = \frac{1}{2} k \Delta L^2$$
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Elastic vs Plastic & Hysteresis -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">4. Elastic vs. Plastic Deformation</h2>
+            <p>
+                Materials do not stay perfectly linear forever. If the applied force becomes too great, the material crosses distinct physical thresholds:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Elastic Deformation</span>
+                    <p class="text-xs text-slate-600">
+                        When the load is removed, the material returns completely to its original, undeformed length. Atoms slide back to their baseline equilibrium spaces.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded font-bold">Plastic Deformation</span>
+                    <p class="text-xs text-slate-600">
+                        Occurs once the applied force exceeds the material's **elastic limit**. The material is permanently deformed; when unloaded, it retains a permanent extension.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg text-indigo-950 mt-6">Energy Dissipation & Hysteresis Loops</h3>
+            <p class="text-sm">
+                When a material is plastically deformed, the loading and unloading curves do not align on the graph. This behavior creates a **Hysteresis Loop**:
+            </p>
+            <ul class="list-disc ml-6 space-y-2 text-xs text-slate-700">
+                <li>The **area under the loading curve** represents the total work done stretching the material.</li>
+                <li>The **area under the unloading curve** represents the elastic potential energy recovered when the force is removed.</li>
+                <li>The **area enclosed by the loop** represents the energy dissipated as thermal energy (heat) or spent on permanently rearrangement of atomic structures (plastic deformation).</li>
+            </ul>
+
+            <!-- Rubber Hysteresis Box -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 space-y-2 text-amber-900 text-sm">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Rubber Hysteresis Application
+                </h4>
+                <p>
+                    Even within its elastic range, vulcanized rubber displays a noticeable hysteresis loop. When stretched and relaxed, some energy is lost as heat. This is why car tires become hot during high-speed driving; the continuous cyclical compression and stretching of the rubber dissipates mechanical energy as internal thermal energy.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 5: Material Properties -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">5. Brittle vs. Ductile Materials</h2>
+            <p>
+                Different materials exhibit distinct behaviors when subjected to tensile mechanical forces:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-100 p-5 rounded-xl space-y-2">
+                    <h4 class="font-bold text-slate-800">Ductile Materials</h4>
+                    <p class="text-xs text-slate-600">
+                        Can undergo large amounts of plastic deformation before fracturing. They can easily be drawn into long, thin wires (e.g., copper, mild steel).
+                    </p>
+                </div>
+                <div class="bg-slate-100 p-5 rounded-xl space-y-2">
+                    <h4 class="font-bold text-slate-800">Brittle Materials</h4>
+                    <p class="text-xs text-slate-600">
+                        Show little or no plastic deformation. They obey Hooke's Law up to their breaking point and fail suddenly by cracking or shattering (e.g., glass, ceramics).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Lab Simulations -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-indigo-950 border-b-2 border-indigo-200 pb-2">6. Virtual Physics Sandbox</h2>
+
+            <!-- Simulator 1: Spring stretching & permanent yield -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation A: Spring Yielding & Plastic Limit</h3>
+                <p class="text-sm">
+                    Stiffness/Constant ($k$) is initially set to $100\text{ N m}^{-1}$. Drag the Applied Force slider to stretch the spring. Notice that if you apply more than $15\text{ N}$ of force, you cross the **Elastic Limit** and cause **permanent plastic deformation**. When you release the force, the spring will retain a permanent offset!
+                </p>
+
+                <div class="canvas-container h-[360px] flex flex-col justify-between p-4 bg-slate-900" id="spring-sandbox">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Mechanical State: <span id="spring-state-lbl" class="text-indigo-400 font-bold">Undeformed</span></div>
+                        <div>Extension ($\Delta L$): <span id="spring-dl-lbl" class="text-emerald-400 font-bold">0.00 m</span></div>
+                        <div>Elastic Potential Energy ($E_e$): <span id="spring-energy-lbl" class="text-amber-400 font-bold">0.00 J</span></div>
+                    </div>
+
+                    <!-- Procedural SVG Spring Animation -->
+                    <div class="relative w-full h-44 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="150" viewBox="0 0 340 150" class="overflow-visible">
+                            <!-- Left Rigid Wall Anchor -->
+                            <rect x="0" y="20" width="15" height="110" fill="#334155" />
+                            <line x1="15" y1="20" x2="15" y2="130" stroke="#475569" stroke-width="3" />
+
+                            <!-- Connecting Hook -->
+                            <line x1="15" y1="75" x2="30" y2="75" stroke="#94a3b8" stroke-width="2.5" />
+
+                            <!-- Procedural Spring path (Coiled) -->
+                            <path id="svg-sandbox-spring" d="M 30 75 Q 40 55 50 75" fill="none" stroke="#e2e8f0" stroke-width="3" />
+
+                            <!-- Sliding weight block on the right end -->
+                            <g id="svg-sandbox-block" transform="translate(150, 0)">
+                                <line x1="0" y1="75" x2="20" y2="75" stroke="#94a3b8" stroke-width="2.5" />
+                                <rect x="20" y="50" width="30" height="50" fill="#3b82f6" stroke="#f1f5f9" stroke-width="1.5" rx="3" />
+                                <text x="35" y="80" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">m</text>
+                                
+                                <!-- Inward Restoring force vector arrow (Green) -->
+                                <path id="svg-vector-restoring" d="M 20 75 L -10 75" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)" />
+                                <!-- Outward Applied force vector arrow (Red) -->
+                                <path id="svg-vector-applied" d="M 50 75 L 50 75" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrow-red)" />
+                            </g>
+
+                            <!-- Dimension scale ruler at bottom -->
+                            <line x1="30" y1="125" x2="310" y2="125" stroke="#475569" stroke-dasharray="2" />
+                            <line x1="30" y1="120" x2="30" y2="130" stroke="#475569" />
+                            <line x1="150" y1="120" x2="150" y2="130" stroke="#475569" />
+                            <text x="35" y="140" font-size="8" fill="#64748b" text-anchor="start">Undeformed Length ($L_0$)</text>
+                            <text x="155" y="140" font-size="8" fill="#e11d48" text-anchor="start">Plastic Yield Limit</text>
+                            
+                            <defs>
+                                <marker id="arrow-green" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#10b981" /></marker>
+                                <marker id="arrow-red" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#ef4444" /></marker>
+                                <marker id="arrow-red-task" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#f43f5e" /></marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Applied Tensile Force ($F$): <span id="sb-f-val" class="text-indigo-400 font-bold">0.0 N</span></label>
+                            <input type="range" id="sb-f-slider" min="0" max="25" step="0.5" value="0" class="w-full bg-slate-700 h-1 rounded" oninput="updateSpringSandbox()">
+                        </div>
+                        <div class="text-slate-300 space-y-1">
+                            <div>Permanent Yield offset: <span id="sb-offset-val" class="text-red-400 font-bold">0.00 m</span></div>
+                            <div class="text-[10px] text-slate-400">Exceed $15\text{ N}$ of force to stretch permanently.</div>
+                        </div>
+                        <div>
+                            <button onclick="resetDeformedSpring()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded transition text-center">Reset & Retemper Spring</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator 2: Hysteresis loop plotter -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation B: Hysteresis Loop area calculator</h3>
+                <p class="text-sm">
+                    Adjust the loading force profile and unloading elasticity return parameters to simulate different material loops (Steel, Rubber, Polyethylene, or Plastically Deformed Metal). Calculate the total dissipated thermal energy (internal heat) generated inside the loop.
+                </p>
+
+                <div class="canvas-container h-[420px] bg-slate-950 p-4 flex flex-col justify-between" id="hysteresis-sandbox">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Material Loop: <span id="hyst-preset-name" class="text-indigo-400 font-bold">Vulcanized Rubber (Elastic Heat-Loss)</span></div>
+                        <div>Net Loop Dissipation: <span id="hyst-loss-lbl" class="text-red-400 font-bold">0.00 J</span></div>
+                        <div>Mechanical Efficiency: <span id="hyst-eff-lbl" class="text-emerald-400 font-bold">100%</span></div>
+                    </div>
+
+                    <div class="relative w-full h-56 flex items-center justify-center">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible" id="svg-hyst-graph">
+                            <!-- Graph grid lines -->
+                            <line x1="40" y1="160" x2="320" y2="160" stroke="#334155" stroke-width="1.5" /> <!-- displacement axis -->
+                            <line x1="40" y1="30" x2="40" y2="170" stroke="#334155" stroke-width="1.5" /> <!-- force axis -->
+                            
+                            <!-- grid spacing -->
+                            <line x1="133" y1="30" x2="133" y2="160" stroke="#1e293b" stroke-dasharray="2" />
+                            <line x1="226" y1="30" x2="226" y2="160" stroke="#1e293b" stroke-dasharray="2" />
+                            <line x1="320" y1="30" x2="320" y2="160" stroke="#1e293b" stroke-dasharray="2" />
+
+                            <line x1="40" y1="95" x2="320" y2="95" stroke="#1e293b" stroke-dasharray="2" />
+                            <line x1="40" y1="30" x2="320" y2="30" stroke="#1e293b" stroke-dasharray="2" />
+
+                            <!-- Axis titles -->
+                            <text x="325" y="170" font-size="9" fill="#94a3b8" font-weight="bold">Extension (ΔL)</text>
+                            <text x="45" y="25" font-size="9" fill="#94a3b8" font-weight="bold">Applied Force (F)</text>
+
+                            <!-- Loop shading layers -->
+                            <path id="svg-hyst-fill" fill="#ef4444" fill-opacity="0.15" d="M 40 160 Z" />
+
+                            <!-- Plot curves lines -->
+                            <path id="svg-curve-loading" fill="none" stroke="#6366f1" stroke-width="3" d="M 40 160 Z" />
+                            <path id="svg-curve-unloading" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="3" d="M 40 160 Z" />
+
+                            <!-- Arrow indicators -->
+                            <text x="180" y="55" font-size="8" fill="#6366f1" font-weight="bold">Loading →</text>
+                            <text x="140" y="110" font-size="8" fill="#e11d48" font-weight="bold">← Unloading</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Preset Profile:</label>
+                            <select id="hyst-preset-select" class="w-full bg-slate-800 border border-slate-700 p-1.5 rounded outline-none" onchange="loadHystPreset()">
+                                <option value="rubber">Vulcanized Rubber</option>
+                                <option value="steel">Tempered Steel (Obeying Hooke)</option>
+                                <option value="poly">Polyethylene Plastic</option>
+                                <option value="plastic_metal">Plastically Deformed Metal (Permanent Set)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Max Loading Force ($F_{\text{max}}$): <span id="hyst-f-lbl" class="text-indigo-400">100 N</span></label>
+                            <input type="range" id="hyst-f-slider" min="50" max="150" step="5" value="100" class="w-full bg-slate-700 h-1 rounded" oninput="updateHysteresis()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Unloading Loss Lag ($\delta$): <span id="hyst-lag-lbl" class="text-indigo-400">20%</span></label>
+                            <input type="range" id="hyst-lag-slider" min="0" max="60" step="2" value="20" class="w-full bg-slate-700 h-1 rounded" oninput="updateHysteresis()">
+                        </div>
+                        <div class="text-[10px] text-slate-400 leading-tight">
+                            The shaded area represents **Dissipated Heat Energy** ($E_{\text{heat}} = \text{Work}_{\text{load}} - E_{\text{unloaded}}$).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator 3: Hooke's Law Laboratory Bench (New Section Added) -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation C: Hooke's Law Virtual Lab Bench</h3>
+                <p class="text-sm">
+                    Perform a virtual Hooke's Law spring calibration experiment. Select different hanging slotted masses, attach them to the spring, and measure the extension. Plot your data points live onto the calibration graph to automatically compute the spring constant ($k$) and the elastic work done.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Left Column: Hanging Spring Visualizer (5 cols) -->
+                    <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900 lg:col-span-5">
+                        <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                            <div>Apparatus: <span class="text-cyan-400 font-bold">Slotted Mass Hanger</span></div>
+                            <div>Load ($F$): <span id="hl-f-lbl" class="text-emerald-400 font-bold">0.00 N</span></div>
+                        </div>
+
+                        <!-- Vertical Hanging Spring SVG -->
+                        <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                            <svg width="240" height="200" viewBox="0 0 240 200" class="overflow-visible">
+                                <!-- Horizontal Clamped Support Stand -->
+                                <rect x="30" y="10" width="100" height="8" fill="#475569" />
+                                <rect x="110" y="18" width="12" height="15" fill="#334155" />
+
+                                <!-- Vertical Ruler Scale (Graduations in cm) -->
+                                <rect x="30" y="25" width="20" height="160" fill="#f8fafc" stroke="#475569" />
+                                <!-- Graduation ticks every 5 cm (0 to 40 cm) -->
+                                <line x1="45" y1="25" x2="50" y2="25" stroke="#000" stroke-width="1.5" />
+                                <text x="42" y="28" font-size="7" fill="#000" text-anchor="end">0</text>
+                                <line x1="45" y1="45" x2="50" y2="45" stroke="#000" />
+                                <text x="42" y="48" font-size="7" fill="#000" text-anchor="end">10</text>
+                                <line x1="45" y1="65" x2="50" y2="65" stroke="#000" />
+                                <text x="42" y="68" font-size="7" fill="#000" text-anchor="end">20</text>
+                                <line x1="45" y1="85" x2="50" y2="85" stroke="#000" />
+                                <text x="42" y="88" font-size="7" fill="#000" text-anchor="end">30</text>
+                                <line x1="45" y1="105" x2="50" y2="105" stroke="#000" />
+                                <text x="42" y="108" font-size="7" fill="#000" text-anchor="end">40</text>
+
+                                <!-- Procedural Vertical Spring (Coiled) -->
+                                <path id="svg-hl-spring" d="M 116 18 L 116 40" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+
+                                <!-- Pointer Indicator -->
+                                <line x1="116" y1="40" x2="50" y2="40" id="svg-hl-pointer" stroke="#ef4444" stroke-width="1" stroke-dasharray="2" />
+                                <polygon points="50,40 54,37 54,43" id="svg-hl-pointer-arrow" fill="#ef4444" />
+
+                                <!-- Hanging Support Hanger with Masses -->
+                                <g id="svg-hl-hanger" transform="translate(116, 40)">
+                                    <!-- Central hanger stem -->
+                                    <line x1="0" y1="0" x2="0" y2="40" stroke="#cbd5e1" stroke-width="2" />
+                                    <circle cx="0" cy="0" r="3" fill="#cbd5e1" />
+                                    <!-- Base stop flange -->
+                                    <rect x="-12" y="36" width="24" height="4" fill="#475569" />
+
+                                    <!-- Stackable Slotted Masses -->
+                                    <g id="svg-hl-mass-stack">
+                                        <!-- Stack rendered dynamically via Javascript -->
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="grid grid-cols-1 gap-3 text-white text-xs">
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-slate-300 font-semibold">Select Mass ($M$):</span>
+                                <select id="select-hl-mass" class="bg-slate-800 border border-slate-700 p-1 rounded text-white text-xs font-mono focus:ring-2 focus:ring-cyan-500 outline-none" onchange="loadHlMass()">
+                                    <option value="0">0 g (No load)</option>
+                                    <option value="100">100 g ($0.98\text{ N}$)</option>
+                                    <option value="200">200 g ($1.96\text{ N}$)</option>
+                                    <option value="300">300 g ($2.94\text{ N}$)</option>
+                                    <option value="400">400 g ($3.92\text{ N}$)</option>
+                                    <option value="500">500 g ($4.91\text{ N}$)</option>
+                                    <option value="600">600 g ($5.89\text{ N}$)</option>
+                                    <option value="700">700 g ($6.87\text{ N}$)</option>
+                                    <option value="800">800 g ($7.85\text{ N}$)</option>
+                                </select>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="recordHlDataPoint()" id="btn-hl-record" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-1.5 px-3 rounded text-center transition flex-1">Record Point</button>
+                                <button onclick="clearHlData()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-1.5 px-3 rounded transition">Clear Data</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Auto-Plotting Calibration Graph (7 cols) -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-6 lg:col-span-7 h-[420px] flex flex-col justify-between">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-lg text-indigo-900 border-b pb-2 flex-1">Force vs. Extension Graph</h4>
+                            <span class="text-[10px] text-slate-500 font-mono" id="hl-points-count">0 points plotted</span>
+                        </div>
+
+                        <!-- SVG Graph Grid -->
+                        <div class="border rounded-xl p-4 bg-slate-950 flex items-center justify-center relative">
+                            <svg width="450" height="230" viewBox="0 0 450 230" id="svg-hl-graph" class="overflow-visible w-full max-w-[450px]">
+                                <!-- Y axis grid (Force) 0 to 10 N -->
+                                <line x1="50" y1="180" x2="420" y2="180" stroke="#334155" stroke-width="1.5" />
+                                <line x1="50" y1="145" x2="420" y2="145" stroke="#1e293b" />
+                                <line x1="50" y1="110" x2="420" y2="110" stroke="#1e293b" />
+                                <line x1="50" y1="75" x2="420" y2="75" stroke="#1e293b" />
+                                <line x1="50" y1="40" x2="420" y2="40" stroke="#1e293b" />
+
+                                <!-- X axis grid (Extension) 0 to 40 cm -->
+                                <line x1="50" y1="40" x2="50" y2="180" stroke="#334155" stroke-width="1.5" />
+                                <line x1="142.5" y1="40" x2="142.5" y2="180" stroke="#1e293b" />
+                                <line x1="235" y1="40" x2="235" y2="180" stroke="#1e293b" />
+                                <line x1="327.5" y1="40" x2="327.5" y2="180" stroke="#1e293b" />
+                                <line x1="420" y1="40" x2="420" y2="180" stroke="#1e293b" />
+
+                                <!-- Grid labels -->
+                                <text x="45" y="183" font-size="8" text-anchor="end" fill="#94a3b8">0.0</text>
+                                <text x="45" y="148" font-size="8" text-anchor="end" fill="#94a3b8">2.5</text>
+                                <text x="45" y="113" font-size="8" text-anchor="end" fill="#94a3b8">5.0</text>
+                                <text x="45" y="78" font-size="8" text-anchor="end" fill="#94a3b8">7.5</text>
+                                <text x="45" y="43" font-size="8" text-anchor="end" fill="#94a3b8">10.0</text>
+
+                                <text x="50" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">0.0</text>
+                                <text x="142.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">10.0</text>
+                                <text x="235" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">20.0</text>
+                                <text x="327.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">30.0</text>
+                                <text x="420" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">40.0</text>
+
+                                <!-- Axes Titles -->
+                                <text x="235" y="210" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1">Extension ΔL (cm)</text>
+                                <text x="15" y="110" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1" transform="rotate(-90 15 110)">Force F (N)</text>
+
+                                <!-- Graph Live Renderings -->
+                                <g id="svg-hl-best-fit"></g>
+                                <g id="svg-hl-dots"></g>
+                            </svg>
+                        </div>
+
+                        <!-- Real-time Mathematical Analysis Block -->
+                        <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-xl space-y-2 text-xs">
+                            <h5 class="font-bold text-cyan-950">Dynamic Experimental Analysis</h5>
+                            <div class="grid grid-cols-2 gap-2 font-mono">
+                                <div>Measured Spring Constant ($k$): <span id="hl-calc-k" class="font-extrabold text-cyan-700">N/A</span></div>
+                                <div>Elastic Potential Energy ($E_e$ at max load): <span id="hl-calc-energy" class="font-extrabold text-cyan-700">N/A</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experimental Data Logs & Sources of Error (New Section Added) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Data Log Table -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 overflow-x-auto space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm">Calibration Log Table</h3>
+                    <table class="w-full text-xs text-left border-collapse" id="tbl-hl-logs">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-600">
+                                <th class="p-2 border">Mass ($M$)</th>
+                                <th class="p-2 border">Force ($F$)</th>
+                                <th class="p-2 border text-right">Extension ($\Delta L$)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hl-tbl-body" class="divide-y divide-slate-100 font-mono">
+                            <tr id="hl-empty-row"><td colspan="3" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Add mass loads and click "Record Point".</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sources of Error and Improvements Section -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm">Sources of Error & Experimental Improvements</h3>
+                    <div class="text-xs space-y-2 text-slate-600 leading-relaxed">
+                        <div class="border-b pb-2">
+                            <p class="font-bold text-indigo-950">1. Random Error: Parallax Error</p>
+                            <p class="mt-1"><strong>Cause:</strong> Reading the displacement scale (ruler) above or below the red indicator pointer, leading to offset value estimation errors.</p>
+                            <p class="mt-1"><strong class="text-emerald-700">Improvement:</strong> Position your line of sight exactly horizontal and level with the pointer, or use a mirror scale placed behind the pointer and read only when the pointer aligns directly with its reflection.</p>
+                        </div>
+                        <div class="border-b pb-2">
+                            <p class="font-bold text-indigo-950">2. Systematic Error: Zero-Point Misalignment</p>
+                            <p class="mt-1"><strong>Cause:</strong> The $0\text{ cm}$ vertical line on the ruler is not aligned perfectly with the bottom hook of the unstretched spring hanger.</p>
+                            <p class="mt-1"><strong class="text-emerald-700">Improvement:</strong> Carefully align the scale's zero point with a fiducial horizontal marker attached to the bottom of the spring before suspended masses are attached.</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-indigo-950">3. Material Boundary Error: Exceeding Limit of Proportionality</p>
+                            <p class="mt-1"><strong>Cause:</strong> Adding too much mass stretches the spring beyond its elastic limit, causing plastic deformation and rendering Hooke's Law invalid.</p>
+                            <p class="mt-1"><strong class="text-emerald-700">Improvement:</strong> Perform preliminary checks to estimate the maximum load safe limit, and verify that the spring returns to its original length when unloaded.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-950 pt-8">Calculation Challenges</h2>
+
+            <!-- Challenge 1: The Slide 7 Problem -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 1: Spring Toy Launch Dynamics (Slide 7)</h3>
+                    <span class="text-slate-400 font-mono text-sm">[10 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A vertical spring-loaded toy is compressed by an applied force of $4.2\text{ N}$, storing $0.17\text{ J}$ of elastic potential strain energy. 
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the compression distance ($\Delta L$) of the spring. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Compression" step="0.001">
+                            <span class="text-slate-500 text-sm">m</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Determine the spring constant ($k$) of this spring. [2 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Spring Constant" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N m}^{-1}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">c) When released, this stored energy completely launches a vertical toy projectile of mass $4.0\text{ g}$ ($0.004\text{ kg}$). Calculate the launch velocity ($v$) of the projectile. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1c-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Launch Speed" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{m s}^{-1}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">d) Calculate the maximum vertical height ($h$) reached by the projectile above its launch point. (Use $g = 9.81\text{ m s}^{-2}$) [2 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1d-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Max Height" step="0.1">
+                            <span class="text-slate-500 text-sm">m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Compression ($\Delta L$)</b><br>
+                    We know that elastic potential energy is $E_e = \frac{1}{2} F \Delta L$.<br>
+                    Substitute $E_e = 0.17\text{ J}$ and $F = 4.2\text{ N}$:<br>
+                    $$0.17 = \frac{1}{2} \times 4.2 \times \Delta L \implies 0.17 = 2.1 \times \Delta L$$<br>
+                    $$\Delta L = \frac{0.17}{2.1} \approx \mathbf{0.081\text{ m}} \quad (\text{or } 8.1\text{ cm}).$$</p>
+                    
+                    <p><b>Part b): Spring Constant ($k$)</b><br>
+                    Using Hooke's Law: $F = k \Delta L$.<br>
+                    $$4.2 = k \times 0.08095 \implies k = \frac{4.2}{0.08095} \approx \mathbf{51.9\text{ N m}^{-1}} \quad (\text{or } 52\text{ N m}^{-1}).$$</p>
+
+                    <p><b>Part c): Launch Velocity ($v$)</b><br>
+                    Assuming $100\%$ energy transfer from elastic store to kinetic store ($E_e = E_k$):<br>
+                    $$0.17\text{ J} = \frac{1}{2} m v^2 \implies 0.17 = \frac{1}{2} \times 0.004\text{ kg} \times v^2$$<br>
+                    $$0.17 = 0.002 \times v^2 \implies v^2 = 85 \implies v = \sqrt{85} \approx \mathbf{9.22\text{ m s}^{-1}} \quad (\text{approx. } 9.2\text{ m s}^{-1}).$$</p>
+
+                    <p><b>Part d): Maximum Vertical Height ($h$)</b><br>
+                    By conservation of energy, the kinetic energy converts fully to gravitational potential energy ($E_k = E_p = mgh$):<br>
+                    $$0.17\text{ J} = m g h \implies 0.17 = 0.004\text{ kg} \times 9.81\text{ m s}^{-2} \times h$$<br>
+                    $$0.17 = 0.03924 \times h \implies h = \frac{0.17}{0.03924} \approx \mathbf{4.33\text{ m}} \quad (\text{approx. } 4.3\text{ m}).$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2: Combinations of Springs -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 2: Effective Spring Constants</h3>
+                    <span class="text-slate-400 font-mono text-sm">[4 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    Two identical springs, each of spring constant $k = 150\text{ N m}^{-1}$, are connected together to support a load.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the effective spring constant ($k_{\text{series}}$) if connected in <strong>series</strong>.</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Series Constant" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N m}^{-1}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Calculate the effective spring constant ($k_{\text{parallel}}$) if connected in <strong>parallel</strong>.</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Parallel Constant" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N m}^{-1}$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Springs in Series</b><br>
+                    For series combinations, the reciprocal of the effective spring constant is the sum of the reciprocals:<br>
+                    $$\frac{1}{k_{\text{series}}} = \frac{1}{k_1} + \frac{1}{k_2} = \frac{1}{150} + \frac{1}{150} = \frac{2}{150}$$<br>
+                    $$k_{\text{series}} = \frac{150}{2} = \mathbf{75\text{ N m}^{-1}}$$</p>
+                    
+                    <p><b>Part b): Springs in Parallel</b><br>
+                    For parallel combinations, the spring constants add up directly because the applied force is distributed between both springs:<br>
+                    $$k_{\text{parallel}} = k_1 + k_2 = 150 + 150 = \mathbf{300\text{ N m}^{-1}}$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 3: Hysteresis Calculation -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 3: Hysteresis Work & Dissipation</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A rubber band is stretched by an external loading force and then allowed to contract back to its original length. The area under the loading curve on a Force-Extension graph is $1.20\text{ J}$, and the area under the unloading curve is $0.78\text{ J}$.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the thermal energy ($E_{\text{thermal}}$) dissipated inside the rubber band during this stretching cycle. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Dissipated Energy" step="0.01">
+                            <span class="text-slate-500 text-sm">J</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Determine the mechanical efficiency ($\eta$) of the rubber band as an energy storage system. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Efficiency" step="0.1">
+                            <span class="text-slate-500 text-sm">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Thermal Energy Dissipated</b><br>
+                    The energy dissipated is equal to the difference between the work done stretching the material (loading) and the elastic energy recovered during contraction (unloading):<br>
+                    $$E_{\text{thermal}} = \text{Area}_{\text{loading}} - \text{Area}_{\text{unloading}} = 1.20\text{ J} - 0.78\text{ J} = \mathbf{0.42\text{ J}}$$</p>
+                    
+                    <p><b>Part b): Mechanical Efficiency</b><br>
+                    Efficiency is the ratio of recovered energy to input work, multiplied by 100%:<br>
+                    $$\eta = \frac{E_{\text{recovered}}}{W_{\text{input}}} \times 100\% = \frac{0.78\text{ J}}{1.20\text{ J}} \times 100\% = \mathbf{65.0\%}$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-indigo-50/30 p-8 rounded-3xl border border-indigo-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-indigo-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. How is the spring constant ($k$) represented on a Force vs. Extension graph?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">A: The total area under the straight line.</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">B: The gradient (slope) of the straight line.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">C: The inverse of the area under the curve.</button>
+                        <button onclick="checkMCQ(1, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">D: The value of the y-intercept.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. What happens to a material when it is deformed past its elastic limit?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">A: It returns to its exact original length upon unloading.</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">B: It undergoes plastic deformation and remains permanently stretched.</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">C: It breaks instantly without any further extension.</button>
+                        <button onclick="checkMCQ(2, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">D: Its spring constant value doubles.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. In a hysteresis loop of a deforming material, what physical quantity does the area inside the loop represent?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">A: The recovered elastic potential energy.</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">B: The total force applied during the loading cycle.</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">C: The energy dissipated as thermal energy (heat).</button>
+                        <button onclick="checkMCQ(3, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">D: The mechanical power of the loading system.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. Glass displays almost zero plastic deformation and fails suddenly under load. How is glass classified?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">A: Ductile material.</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">B: Brittle material.</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">C: Polyethylene-like polymer.</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">D: High-hysteresis elastomer.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. If a spring constant $k$ is $200\text{ N m}^{-1}$, how much force is needed to extend the spring by $15\text{ cm}$?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">A: $3000\text{ N}$</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">B: $30\text{ N}$</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">C: $3.0\text{ N}$</button>
+                        <button onclick="checkMCQ(5, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">D: $1.33\text{ N}$</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-200 py-12 px-6 text-center text-sm border-t border-indigo-950">
+        <p>&copy; 2026 Hooke's Law & Material Deformation Module. Scientific typography and equations formatted in LaTeX.</p>
+    </footer>
+
+    <script>
+        // --- 1. SPRING DEFORMATION SANDBOX SIMULATION ---
+        let sbForce = 0;
+        let sbSpringK = 100; // N/m
+        let sbOffset = 0; // permanent deformation offset
+
+        function updateSpringSandbox() {
+            sbForce = parseFloat(document.getElementById('sb-f-slider').value);
+            document.getElementById('sb-f-val').innerText = sbForce.toFixed(1) + ' N';
+
+            // Hooke's Law: F = k * x -> x = F / k
+            let elasticExtension = sbForce / sbSpringK;
+            
+            // Check plastic yielding limit (Force > 15 N)
+            const elasticLimit = 15;
+            if (sbForce > elasticLimit) {
+                const excessForce = sbForce - elasticLimit;
+                // Plastic yield constant = 0.005 m per excess Newton
+                const newOffset = excessForce * 0.005;
+                if (newOffset > sbOffset) {
+                    sbOffset = newOffset; // Offset grows permanently
+                }
+            }
+
+            const totalExtension = elasticExtension + sbOffset;
+            const energy = 0.5 * sbSpringK * Math.pow(elasticExtension, 2);
+
+            // Update Labels
+            document.getElementById('spring-dl-lbl').innerText = totalExtension.toFixed(2) + ' m';
+            document.getElementById('spring-energy-lbl').innerText = energy.toFixed(2) + ' J';
+            document.getElementById('sb-offset-val').innerText = sbOffset.toFixed(2) + ' m';
+
+            const status = document.getElementById('spring-state-lbl');
+            if (sbOffset > 0) {
+                status.innerText = "Permanently Plastically Deformed";
+                status.className = "text-red-400 font-bold animate-pulse";
+            } else if (sbForce > 0) {
+                status.innerText = "Elastic Elastic Stretching";
+                status.className = "text-indigo-400 font-bold";
+            } else {
+                status.innerText = "Undeformed";
+                status.className = "text-slate-400 font-bold";
+            }
+
+            // Procedural SVG spring stretching
+            // Base width at rest (no force, no offset) is 120px. 
+            // 1 meter of extension = 100px.
+            const RestWidth = 120;
+            const currentWidth = RestWidth + (totalExtension * 100);
+
+            // Redraw block position
+            const block = document.getElementById('svg-sandbox-block');
+            block.setAttribute('transform', `translate(${currentWidth}, 0)`);
+
+            // Redraw applied and restoring vector arrows
+            // applied arrow length scales with force, restoring balances it elastically
+            const appliedArrow = document.getElementById('svg-vector-applied');
+            const restoringArrow = document.getElementById('svg-vector-restoring');
+            
+            const appliedLen = Math.min(60, sbForce * 2.4);
+            const restoringLen = Math.min(60, (sbForce - (sbOffset * 200)) * 2.4); // slightly less if permanently deformed
+
+            appliedArrow.setAttribute('d', `M 50 75 L ${50 + appliedLen} 75`);
+            restoringArrow.setAttribute('d', `M 20 75 L ${20 - restoringLen} 75`);
+
+            // Update Spring coils
+            const springPath = document.getElementById('svg-sandbox-spring');
+            const coils = 12;
+            const step = currentWidth / coils;
+            let dString = "M 30 75";
+            for (let i = 0; i < coils; i++) {
+                const cx1 = 30 + i * step + step * 0.25;
+                const cy1 = (i % 2 === 0) ? 55 : 95;
+                const cx2 = 30 + i * step + step * 0.75;
+                const cy2 = (i % 2 === 0) ? 95 : 55;
+                const xEnd = 30 + (i + 1) * step;
+                dString += ` C ${cx1} ${cy1}, ${cx2} ${cy2}, ${xEnd} 75`;
+            }
+            springPath.setAttribute('d', dString);
+        }
+
+        function resetDeformedSpring() {
+            sbOffset = 0;
+            document.getElementById('sb-f-slider').value = 0;
+            updateSpringSandbox();
+        }
+
+        updateSpringSandbox();
+
+
+        // --- 2. HYSTERESIS LOOP SANDBOX SIMULATION ---
+        let hystFMax = 100;
+        let hystLag = 20; // % loss
+        let currentPreset = 'rubber';
+
+        function updateHysteresis() {
+            hystFMax = parseFloat(document.getElementById('hyst-f-slider').value);
+            hystLag = parseFloat(document.getElementById('hyst-lag-slider').value);
+
+            document.getElementById('hyst-f-lbl').innerText = hystFMax + ' N';
+            document.getElementById('hyst-lag-lbl').innerText = hystLag + '%';
+
+            // Math computations
+            // Mapped graph area limits: X-axis 0 to 1.5m, Y-axis 0 to 150N
+            // Coordinates mapping: 0N is 160px, 150N is 30px height. 
+            // 0m is 40px, 1.5m is 320px width.
+            const mapX = (x) => 40 + (x / 1.5) * 280;
+            const mapY = (y) => 160 - (y / 150) * 130;
+
+            const xMax = (hystFMax / 100) * 1.2; // linear max stretch 
+            
+            let loadPoints = [];
+            let unloadPoints = [];
+            const steps = 30;
+
+            if (currentPreset === 'plastic_metal') {
+                const xYield = 0.4 * xMax;
+                const fYield = 0.7 * hystFMax;
+                const k_e = fYield / xYield;
+                const xPerm = xMax - (hystFMax / k_e);
+
+                // Loading
+                for (let i = 0; i <= steps; i++) {
+                    const x = (i / steps) * xMax;
+                    let y;
+                    if (x <= xYield) {
+                        y = k_e * x;
+                    } else {
+                        y = fYield + (hystFMax - fYield) * Math.sqrt((x - xYield) / (xMax - xYield));
+                    }
+                    loadPoints.push({x, y});
+                }
+
+                // Unloading
+                for (let i = steps; i >= 0; i--) {
+                    const x = (i / steps) * xMax;
+                    let y;
+                    if (x < xPerm) {
+                        y = 0;
+                    } else {
+                        y = k_e * (x - xPerm);
+                    }
+                    unloadPoints.push({x, y: Math.min(hystFMax, Math.max(0, y))});
+                }
+            } else {
+                // Other presets
+                for (let i = 0; i <= steps; i++) {
+                    const x = (i / steps) * xMax;
+                    let y;
+                    if (currentPreset === 'rubber') {
+                        y = hystFMax * Math.pow(x / xMax, 1.5);
+                    } else if (currentPreset === 'poly') {
+                        y = hystFMax * Math.pow(x / xMax, 2);
+                    } else {
+                        y = (x / xMax) * hystFMax;
+                    }
+                    loadPoints.push({x, y});
+                }
+
+                for (let i = steps; i >= 0; i--) {
+                    const x = (i / steps) * xMax;
+                    let yLoad;
+                    if (currentPreset === 'rubber') {
+                        yLoad = hystFMax * Math.pow(x / xMax, 1.5);
+                    } else if (currentPreset === 'poly') {
+                        yLoad = hystFMax * Math.pow(x / xMax, 2);
+                    } else {
+                        yLoad = (x / xMax) * hystFMax;
+                    }
+                    
+                    const lagFactor = 1 - (hystLag / 100);
+                    const midpointFactor = Math.sin((x / xMax) * Math.PI);
+                    let yUnload = yLoad * (1 - (hystLag / 100) * midpointFactor);
+                    
+                    if (currentPreset === 'poly') {
+                        const plasticOffset = xMax * 0.4;
+                        if (x < plasticOffset) {
+                            yUnload = 0;
+                        } else {
+                            yUnload = yLoad * ((x - plasticOffset) / (xMax - plasticOffset));
+                        }
+                    }
+
+                    unloadPoints.push({x, y: Math.max(0, yUnload)});
+                }
+            }
+
+            // Draw Paths
+            let dLoad = `M ${mapX(loadPoints[0].x)} ${mapY(loadPoints[0].y)}`;
+            for (let i = 1; i < loadPoints.length; i++) {
+                dLoad += ` L ${mapX(loadPoints[i].x)} ${mapY(loadPoints[i].y)}`;
+            }
+            document.getElementById('svg-curve-loading').setAttribute('d', dLoad);
+
+            let dUnload = `M ${mapX(unloadPoints[0].x)} ${mapY(unloadPoints[0].y)}`;
+            for (let i = 1; i < unloadPoints.length; i++) {
+                dUnload += ` L ${mapX(unloadPoints[i].x)} ${mapY(unloadPoints[i].y)}`;
+            }
+            document.getElementById('svg-curve-unloading').setAttribute('d', dUnload);
+
+            // Shading of enclosed loop area
+            // Combine both loading and unloading points into one closed shape
+            let dFill = dLoad;
+            for (let i = 0; i < unloadPoints.length; i++) {
+                dFill += ` L ${mapX(unloadPoints[i].x)} ${mapY(unloadPoints[i].y)}`;
+            }
+            dFill += ` Z`;
+            document.getElementById('svg-hyst-fill').setAttribute('d', dFill);
+
+            // Calculate integrals (Area beneath curve)
+            let loadingWork = 0;
+            let unloadingEnergy = 0;
+            const dx = xMax / steps;
+
+            for (let i = 0; i < steps; i++) {
+                loadingWork += 0.5 * (loadPoints[i].y + loadPoints[i+1].y) * dx;
+                // Unloading array is in reverse x order
+                unloadingEnergy += 0.5 * (unloadPoints[i].y + unloadPoints[i+1].y) * dx;
+            }
+
+            const thermalDissipation = loadingWork - unloadingEnergy;
+            const efficiency = (unloadingEnergy / loadingWork) * 100;
+
+            document.getElementById('hyst-loss-lbl').innerText = thermalDissipation.toFixed(2) + ' J';
+            document.getElementById('hyst-eff-lbl').innerText = Math.round(efficiency) + '%';
+        }
+
+        function loadHystPreset() {
+            currentPreset = document.getElementById('hyst-preset-select').value;
+            const statusName = document.getElementById('hyst-preset-name');
+            const lagSlider = document.getElementById('hyst-lag-slider');
+
+            if (currentPreset === 'rubber') {
+                statusName.innerText = "Vulcanized Rubber (Elastic Heat-Loss)";
+                lagSlider.value = 20;
+                lagSlider.disabled = false;
+            } else if (currentPreset === 'steel') {
+                statusName.innerText = "Tempered Steel (Obeying Hooke's Law)";
+                lagSlider.value = 0;
+                lagSlider.disabled = true;
+            } else if (currentPreset === 'poly') {
+                statusName.innerText = "Polyethylene Plastic (Plastic Slip Yield)";
+                lagSlider.value = 40;
+                lagSlider.disabled = true;
+            } else if (currentPreset === 'plastic_metal') {
+                statusName.innerText = "Plastically Deformed Metal (Permanent Set)";
+                lagSlider.value = 35;
+                lagSlider.disabled = true;
+            }
+
+            updateHysteresis();
+        }
+
+        loadHystPreset();
+
+
+        // --- 3. HOOKE'S LAW CALIBRATION LAB SIMULATION (New Logic Added) ---
+        let hlMass = 0; // selected mass in grams
+        let hlForce = 0; // calculated force in N
+        let hlExtension = 0; // simulated extension in meters
+        const hlTrueK = 25.0; // Spring constant is exactly 25 N/m
+        let hlPoints = []; // Recorded calibration database
+
+        function loadHlMass() {
+            hlMass = parseInt(document.getElementById('select-hl-mass').value);
+            
+            // F = mg (using 9.81 m s⁻²)
+            hlForce = (hlMass / 1000) * 9.81;
+            
+            // True extension: ΔL = F / k
+            hlExtension = hlForce / hlTrueK;
+
+            document.getElementById('hl-f-lbl').innerText = hlForce.toFixed(2) + ' N';
+
+            // Animate mechanical assets
+            const pointerYBase = 40; // 0 cm line base
+            // Ruler scale: 40 cm = 160 px -> 1 cm = 4 px -> 1 meter = 400 px
+            const stretchPx = hlExtension * 400;
+
+            const pointer = document.getElementById('svg-hl-pointer');
+            const pointerArrow = document.getElementById('svg-hl-pointer-arrow');
+            const hanger = document.getElementById('svg-hl-hanger');
+            const massStack = document.getElementById('svg-hl-mass-stack');
+
+            pointer.setAttribute('y1', pointerYBase + stretchPx);
+            pointer.setAttribute('y2', pointerYBase + stretchPx);
+            pointerArrow.setAttribute('points', `50,${pointerYBase + stretchPx} 54,${pointerYBase + stretchPx - 3} 54,${pointerYBase + stretchPx + 3}`);
+            hanger.setAttribute('transform', `translate(116, ${pointerYBase + stretchPx})`);
+
+            // Redraw spring path
+            const springPath = document.getElementById('svg-hl-spring');
+            const coils = 10;
+            const currentLength = pointerYBase + stretchPx - 18;
+            const step = currentLength / coils;
+            let dString = "M 116 18";
+            for (let i = 0; i < coils; i++) {
+                const cy1 = 18 + i * step + step * 0.25;
+                const cx1 = (i % 2 === 0) ? 108 : 124;
+                const cy2 = 18 + i * step + step * 0.75;
+                const cx2 = (i % 2 === 0) ? 124 : 108;
+                const yEnd = 18 + (i + 1) * step;
+                dString += ` C ${cx1} ${cy1}, ${cx2} ${cy2}, 116 ${yEnd}`;
+            }
+            springPath.setAttribute('d', dString);
+
+            // Redraw Slot mass stack graphic (Hanging masses)
+            massStack.innerHTML = '';
+            const qtyMasses = hlMass / 100;
+            for (let i = 0; i < qtyMasses; i++) {
+                const massRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                // stacking downwards above the bottom stop flange
+                massRect.setAttribute('x', '-10');
+                massRect.setAttribute('y', 32 - (i * 5));
+                massRect.setAttribute('width', '20');
+                massRect.setAttribute('height', '4');
+                massRect.setAttribute('fill', '#94a3b8');
+                massRect.setAttribute('stroke', '#334155');
+                massRect.setAttribute('stroke-width', '0.5');
+                massStack.appendChild(massRect);
+            }
+        }
+
+        function recordHlDataPoint() {
+            // Calculate simulated extension with minor randomized parallax/measurement noise (+- 2mm)
+            const noise = (Math.random() - 0.5) * 0.004;
+            const measuredExtension = Math.max(0, hlExtension + noise);
+
+            // prevent duplicates of identical masses to keep curve clean
+            hlPoints = hlPoints.filter(pt => pt.mass !== hlMass);
+
+            hlPoints.push({
+                mass: hlMass,
+                force: hlForce,
+                ext: measuredExtension
+            });
+
+            hlPoints.sort((a, b) => a.mass - b.mass);
+
+            updateHlTable();
+            recalculateHlRegression();
+        }
+
+        function updateHlTable() {
+            const tbody = document.getElementById('hl-tbl-body');
+            tbody.innerHTML = '';
+
+            if (hlPoints.length === 0) {
+                tbody.innerHTML = `<tr id="hl-empty-row"><td colspan="3" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Add mass loads and click "Record Point".</td></tr>`;
+                return;
+            }
+
+            hlPoints.forEach(pt => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 border-b";
+                tr.innerHTML = `
+                    <td class="p-2 border font-mono">${pt.mass} g</td>
+                    <td class="p-2 border font-mono">${pt.force.toFixed(2)} N</td>
+                    <td class="p-2 border text-right font-mono">${(pt.ext * 100).toFixed(1)} cm</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearHlData() {
+            hlPoints = [];
+            updateHlTable();
+            recalculateHlRegression();
+        }
+
+        function recalculateHlRegression() {
+            const numPts = hlPoints.length;
+            document.getElementById('hl-points-count').innerText = `${numPts} point${numPts !== 1 ? 's' : ''} plotted`;
+
+            let k_calc = null;
+            let maxExt = 0;
+
+            // Fit line passing through origin (F = k * ext)
+            // k_calc = sum(F * ext) / sum(ext^2)
+            if (numPts >= 1) {
+                let sumF_Ext = 0;
+                let sumExtExt = 0;
+                for (let i = 0; i < numPts; i++) {
+                    const ext = hlPoints[i].ext;
+                    const f = hlPoints[i].force;
+                    sumF_Ext += f * ext;
+                    sumExtExt += ext * ext;
+                    if (ext > maxExt) maxExt = ext;
+                }
+                if (sumExtExt > 0) {
+                    k_calc = sumF_Ext / sumExtExt;
+                }
+            }
+
+            const kEl = document.getElementById('hl-calc-k');
+            const eEl = document.getElementById('hl-calc-energy');
+
+            if (k_calc !== null) {
+                kEl.innerText = k_calc.toFixed(1) + " N m⁻¹";
+                // Ee = 1/2 * k * x_max^2
+                const energy = 0.5 * k_calc * Math.pow(maxExt, 2);
+                eEl.innerText = energy.toFixed(4) + " J";
+            } else {
+                kEl.innerText = "N/A";
+                eEl.innerText = "N/A";
+            }
+
+            drawHlGraph(k_calc);
+        }
+
+        function drawHlGraph(k_calc) {
+            const dotGrp = document.getElementById('svg-hl-dots');
+            const lineGrp = document.getElementById('svg-hl-best-fit');
+
+            dotGrp.innerHTML = '';
+            lineGrp.innerHTML = '';
+
+            // Mapping coordinate conversion helpers
+            // X-axis limit: 0 to 40 cm (i.e. 0.4 m) -> maps to width 50 to 420 px
+            // Y-axis limit: 0 to 10 N -> maps to height 180 down to 40 px
+            const mapX = (x) => 50 + (x / 0.4) * 370;
+            const mapY = (y) => 180 - (y / 10.0) * 140;
+
+            // Plot Regression Line
+            if (k_calc !== null) {
+                const startX = 0;
+                const startY = 0;
+                // draw up to 40 cm limit
+                const endX = 0.4;
+                const endY = k_calc * endX;
+
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute('x1', mapX(startX));
+                line.setAttribute('y1', mapY(startY));
+                line.setAttribute('x2', mapX(endX));
+                line.setAttribute('y2', mapY(endY));
+                line.setAttribute('stroke', '#06b6d4');
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('stroke-dasharray', '3');
+                lineGrp.appendChild(line);
+            }
+
+            // Plot Dots
+            hlPoints.forEach(pt => {
+                const cx = mapX(pt.ext);
+                const cy = mapY(pt.force);
+
+                if (cx >= 50 && cx <= 420 && cy >= 40 && cy <= 180) {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute('cx', cx);
+                    circle.setAttribute('cy', cy);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('fill', '#f59e0b');
+                    circle.setAttribute('stroke', '#1e293b');
+                    circle.setAttribute('stroke-width', '1.5');
+                    dotGrp.appendChild(circle);
+                }
+            });
+        }
+
+        // Initialize Virtual Apparatus on page load
+        loadHlMass();
+        // --- END HOOKE'S LAW CALIBRATION LAB ---
+
+
+        // --- 4. CHALLENGE WORKBOOK DATA VALIDATION ---
+        function checkTask1() {
+            const valA = parseFloat(document.getElementById('task1a-input').value);
+            const valB = parseFloat(document.getElementById('task1b-input').value);
+            const valC = parseFloat(document.getElementById('task1c-input').value);
+            const valD = parseFloat(document.getElementById('task1d-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // Exact slide math references:
+            // a) ΔL ≈ 0.081 m
+            // b) k ≈ 51.9 N m⁻¹
+            // c) v ≈ 9.2 m s⁻¹
+            // d) h ≈ 4.3 m
+            let correctA = Math.abs(valA - 0.081) < 0.005;
+            let correctB = Math.abs(valB - 51.9) < 0.5 || Math.abs(valB - 52.0) < 0.5;
+            let correctC = Math.abs(valC - 9.2) < 0.1 || Math.abs(valC - 9.22) < 0.1;
+            let correctD = Math.abs(valD - 4.3) < 0.1 || Math.abs(valD - 4.33) < 0.1;
+
+            if (correctA && correctB && correctC && correctD) {
+                msg.textContent = "Correct! You have solved all slide equations perfectly.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB || correctC || correctD) {
+                msg.textContent = "Partial success. Some of your calculated values match the exact parameters. Double-check your rounding.";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use standard formulas: Ee = ½ F ΔL, F = k ΔL, Ee = ½ m v², and Ee = mgh.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const valA = parseFloat(document.getElementById('task2a-input').value);
+            const valB = parseFloat(document.getElementById('task2b-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // Series: 75 N/m
+            // Parallel: 300 N/m
+            let correctA = Math.abs(valA - 75) < 0.5;
+            let correctB = Math.abs(valB - 300) < 0.5;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Series effective constant is 75 N/m and parallel is 300 N/m.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial Success! ${correctA ? 'Part (a) is correct.' : 'Part (b) is correct.'} Check remaining part.`;
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Both answers are incorrect. Check series and parallel spring equations.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const valA = parseFloat(document.getElementById('task3a-input').value);
+            const valB = parseFloat(document.getElementById('task3b-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            // a) Dissipated: 0.42 J
+            // b) Efficiency: 65.0%
+            let correctA = Math.abs(valA - 0.42) < 0.02;
+            let correctB = Math.abs(valB - 65.0) < 0.5;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Energy dissipated is 0.42 J and mechanical efficiency is exactly 65%.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial success. Verify your subtraction or division steps.";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Both answers are incorrect. Read the formulas carefully.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+
+        // --- MCQ RECOGNITION INTERACTION ---
+        const mcqAnswers = {
+            1: 'B',
+            2: 'B',
+            3: 'C',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Your understanding of mechanical strain and elasticity models is excellent.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${answers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
